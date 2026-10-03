@@ -20,7 +20,7 @@ public class MainWindow extends JDialog {
         setModal(true);
 
         dp = new DrawPanel();
-        dp.setPreferredSize(new Dimension(400, 400));
+        dp.setPreferredSize(new Dimension(1800, 1200));
         paintArea.add(dp, BorderLayout.CENTER);
         contentPane.add(paintArea, BorderLayout.CENTER);
 
