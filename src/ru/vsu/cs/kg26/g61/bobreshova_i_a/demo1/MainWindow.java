@@ -3,7 +3,7 @@ package ru.vsu.cs.kg26.g61.bobreshova_i_a.demo1;
 import javax.swing.*;
 import java.awt.*;
 
-public class MainWindow extends JDialog {
+public class MainWindow extends JFrame {
     private JPanel contentPane;
     private JButton buttonOK;
     private JButton buttonCancel;
@@ -17,10 +17,9 @@ public class MainWindow extends JDialog {
         buttonCancel = new JButton("Cancel");
 
         setContentPane(contentPane);
-        setModal(true);
 
         dp = new DrawPanel();
-        dp.setPreferredSize(new Dimension(1800, 1200));
+        dp.setPreferredSize(new Dimension(2000, 1300)); // Фиксированный размер сцены
         paintArea.add(dp, BorderLayout.CENTER);
         contentPane.add(paintArea, BorderLayout.CENTER);
 
@@ -39,10 +38,11 @@ public class MainWindow extends JDialog {
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            MainWindow dialog = new MainWindow();
-            dialog.pack();
-            dialog.setLocationRelativeTo(null);
-            dialog.setVisible(true);
+            MainWindow frame = new MainWindow();
+            frame.setDefaultCloseOperation(EXIT_ON_CLOSE);
+            frame.pack(); // Размер окна подстраивается под содержимое (2000x1300 + кнопки)
+            frame.setLocationRelativeTo(null);
+            frame.setVisible(true);
         });
     }
 }

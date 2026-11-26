@@ -2,7 +2,7 @@ package ru.vsu.cs.kg26.g61.bobreshova_i_a.demo1;
 
 import java.awt.*;
 
-public class Room{
+public class Room implements Updatable{
 
     private double width;
     private double height;
@@ -14,6 +14,7 @@ public class Room{
     private RoomDecor roomDecor;
 
     private Polaroid polaroid;
+
 
 
     public Room(double width, double height){
@@ -30,9 +31,12 @@ public class Room{
         roomDecor = new RoomDecor();
 
         polaroid = new Polaroid(1000, 1070, 560, 370,
-                new Color(50, 50, 50), Color.BLACK, Color.WHITE,
-                new Color(99, 155, 228), Color.WHITE, new Color(250, 201, 109));
+                Color.darkGray, Color.black, Color.lightGray, new Color(131, 172, 234), Color.white, new Color(250, 201, 109),
+                new Color(67, 67, 67),
+                new Color(117, 11, 11));
+
     }
+
 
     public int getWidth(){return (int) width;}
     public int getHeight(){return (int) height;}
@@ -40,14 +44,21 @@ public class Room{
 
     public void drawRoom(Graphics2D g){
 
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
         g.setColor(new Color(248, 221, 221));
         g.fillRect(0,0, getWidth(), getHeight());
 
-        window.drawWindow(g);
-        table.drawTable(g);
-        roomDecor.drawRoomDecor(g);
-        polaroid.drawPolaroid(g);
+        window.drawWindow(g); //сделано
+        table.drawTable(g); //сделано
+        roomDecor.drawRoomDecor(g); //сделано
+        polaroid.drawPolaroid(g);//только вспышка
 
     }
 
+    public void update(double dt) {
+        window.update(dt);
+        polaroid.update(dt);
+    }
 }
+
