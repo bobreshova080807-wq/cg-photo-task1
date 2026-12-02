@@ -2,34 +2,56 @@ package ru.vsu.cs.kg26.g61.bobreshova_i_a.demo1;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.geom.AffineTransform;
 
 public class DrawPanel extends JPanel {
-
     private Room room;
     private Timer timer;
 
-    public DrawPanel() {
-        // Создаём комнату с логическим размером сцены
-        room = new Room(2000, 1300);
+    private final Dimension LOGICAL_SIZE = new Dimension(2000, 1300);
+    private double manualZoom = 1.0;
 
-        // Таймер для анимации (облака, полароид и т.д.)
+    public DrawPanel() {
+        setBackground(new Color(248, 221, 221));
+
+        room = new Room(LOGICAL_SIZE.width, LOGICAL_SIZE.height);
+
         timer = new Timer(30, e -> {
-            room.update(0.03); // dt = 30 мс ≈ 0.03 сек
-            repaint();         // Перерисовываем панель
+            room.update(0.03);
+            repaint();
         });
         timer.start();
     }
 
+    public void setManualZoom(double zoom) {
+        this.manualZoom = zoom;
+        repaint();
+    }
+
     @Override
     public void paint(Graphics gr) {
+        super.paint(gr);
         Graphics2D g = (Graphics2D) gr;
-        super.paint(g);
 
-        // Базовое сглаживание
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
 
-        // Просто рисуем сцену в её реальных координатах (2000x1300)
-        // Никакого g.scale() или g.translate() здесь нет
+        Dimension currentSize = getSize();
+
+
+        double scaleX = (double) currentSize.width / LOGICAL_SIZE.width;
+        double scaleY = (double) currentSize.height / LOGICAL_SIZE.height;
+
+        AffineTransform oldTransform = g.getTransform();
+
+        g.translate(currentSize.width / 2.0, currentSize.height / 2.0);
+
+        g.scale(scaleX * manualZoom, scaleY * manualZoom);
+
+        g.translate(-LOGICAL_SIZE.width / 2.0, -LOGICAL_SIZE.height / 2.0);
+
         room.drawRoom(g);
+        g.setTransform(oldTransform);
     }
 }
